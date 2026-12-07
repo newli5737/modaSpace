@@ -5,7 +5,7 @@ import { LanguageContext } from './useLanguage';
 const STORAGE_KEY = 'moda_space_lang';
 
 function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'vi';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'vi' || saved === 'en') {
@@ -14,7 +14,7 @@ function getInitialLanguage(): Language {
   } catch {
     // Ignore storage access errors
   }
-  return 'en';
+  return 'vi';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

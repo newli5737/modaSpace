@@ -224,14 +224,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     footer: {
       tagline:
-        'Explore Every Space. Experience Every Detail. A contemporary furniture and interior showroom demonstration featuring an interactive 360° virtual experience.',
+        'Explore Every Space. Experience Every Detail. A contemporary furniture and interior showroom featuring an interactive 360° virtual experience.',
       navigationHeading: 'Navigation',
-      demoInfoHeading: 'Showroom Demo Info',
-      demoBrand: 'Demo Brand: MODA SPACE Contemporary Interiors',
-      sampleContact: 'Sample Contact: showroom@modaspace.example',
-      currencyNote: 'Currency: USD (fictional demonstration pricing)',
+      demoInfoHeading: 'Showroom Information',
+      demoBrand: 'MODA SPACE Contemporary Interiors',
+      sampleContact: 'Contact: showroom@modaspace.example',
+      currencyNote: 'Currency: USD',
       sendInquiry: 'Send an Inquiry',
-      copyrightSuffix: 'MODA SPACE. Fictional commercial showcase demo.',
+      copyrightSuffix: 'MODA SPACE. Contemporary Furniture Showroom.',
       panoramaAttribution:
         '360° equirectangular panoramas sourced from Poly Haven (Greg Zaal, CC0).',
     },
@@ -253,7 +253,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Interactive 360-degree showroom preview spanning living and dining zones',
       featuredRoomTitle: 'Four Curated Rooms',
       featuredRoomDesc:
-        'Look around the Living Room, Dining Room, Master Bedroom, and Main Showroom in full 360 degrees. Select furniture markers inside each space to inspect materials, dimensions, and demo pricing.',
+        'Look around the Living Room, Dining Room, Master Bedroom, and Main Showroom in full 360 degrees. Select furniture markers inside each space to inspect materials, dimensions, and pricing.',
       featuredCta: 'Enter 360° Showroom',
       collectionsEyebrow: 'Curated Catalog',
       collectionsHeadline: 'Collections by Room',
@@ -297,7 +297,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
       productPanel: {
         closeLabel: 'Close product details',
-        demoPriceLabel: 'Demo price:',
+        demoPriceLabel: 'Price:',
         dimensionsLabel: 'Dimensions',
         materialsLabel: 'Materials',
         viewInCollections: 'View in Collections',
@@ -314,7 +314,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         zoomDesc: 'Use the + and − controls or scroll your mouse wheel to inspect furniture details.',
         productTitle: 'Product markers:',
         productDesc:
-          'Select any light circular pin (+) to open piece specifications and demo pricing.',
+          'Select any light circular pin (+) to open piece specifications and pricing.',
         roomTitle: 'Room markers:',
         roomDesc:
           'Select dark arrow pins or use the room strip below to move between spaces.',
@@ -328,7 +328,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       eyebrow: 'Furniture & Lighting Catalog',
       title: 'Collections',
       description:
-        'Curated showroom pieces featuring natural oak, travertine, brushed bronze, and woven textiles. All prices shown are fictional demonstration figures in USD.',
+        'Curated showroom pieces featuring natural oak, travertine, brushed bronze, and woven textiles.',
       allCategory: 'All',
       filterLabel: 'Filter collections by category',
       searchLabel: 'Search furniture catalog',
@@ -345,7 +345,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       viewDetailsFor: 'View details for',
       modal: {
         closeLabel: 'Close product details',
-        demoPriceLabel: 'Demo price:',
+        demoPriceLabel: 'Price:',
         dimensionsLabel: 'Dimensions',
         materialsLabel: 'Materials',
         viewInShowroom: 'View in 360° Showroom',
@@ -392,13 +392,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       noticeTitle: 'Frontend Demonstration Notice',
       noticeBody:
         'This site is a frontend commercial demonstration. Submitting the form validates your input locally and displays a preview confirmation—no email is sent unless a backend or email service is connected.',
-      noticeContact: 'Demo contact: showroom@modaspace.example',
-      successTitle: 'Inquiry Validated (Demo Preview)',
+      noticeContact: 'Contact: showroom@modaspace.example',
+      successTitle: 'Inquiry Received',
       successBodyPrefix: 'Thank you,',
       successBodyMiddle: 'Your inquiry regarding',
       successBodySuffix:
         'passed client-side validation. Because this is a static frontend demonstration, no email was actually transmitted.',
-      submitAnother: 'Submit Another Demo Inquiry',
+      submitAnother: 'Send Another Inquiry',
       fields: {
         name: 'Name',
         email: 'Email',
@@ -406,7 +406,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         optional: '(optional)',
         subject: 'Subject',
         message: 'Message',
-        submit: 'Send Demo Inquiry',
+        submit: 'Send Inquiry',
       },
       errors: {
         name: 'Please enter your name.',
@@ -439,14 +439,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     footer: {
       tagline:
-        'Khám phá từng không gian. Cảm nhận từng chi tiết. Bản trình diễn showroom nội thất đương đại tích hợp trải nghiệm tham quan ảo 360° tương tác trực tiếp.',
+        'Khám phá từng không gian. Cảm nhận từng chi tiết. Showroom nội thất đương đại tích hợp trải nghiệm tham quan ảo 360° tương tác trực tiếp.',
       navigationHeading: 'Điều Hướng',
-      demoInfoHeading: 'Thông Tin Bản Demo',
-      demoBrand: 'Thương hiệu demo: MODA SPACE Contemporary Interiors',
-      sampleContact: 'Email mẫu: showroom@modaspace.example',
-      currencyNote: 'Đơn vị tiền tệ: USD (giá minh họa giả định)',
+      demoInfoHeading: 'Thông Tin Showroom',
+      demoBrand: 'MODA SPACE — Nội Thất Đương Đại',
+      sampleContact: 'Email: showroom@modaspace.example',
+      currencyNote: 'Đơn vị tiền tệ: USD',
       sendInquiry: 'Gửi Yêu Cầu Tư Vấn',
-      copyrightSuffix: 'MODA SPACE. Bản trình diễn thương mại giả định.',
+      copyrightSuffix: 'MODA SPACE. Showroom Nội Thất Đương Đại.',
       panoramaAttribution:
         'Ảnh toàn cảnh 360° equirectangular từ Poly Haven (Greg Zaal, giấy phép CC0).',
     },
@@ -468,7 +468,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Hình xem trước showroom tương tác 360 độ kết nối khu vực phòng khách và phòng ăn',
       featuredRoomTitle: 'Bốn Không Gian Tuyển Chọn',
       featuredRoomDesc:
-        'Xoay nhìn toàn cảnh 360° tại Phòng Khách, Phòng Ăn, Phòng Ngủ Master và Showroom Chính. Chọn các điểm đánh dấu trên đồ nội thất để xem chất liệu, kích thước và giá demo.',
+        'Xoay nhìn toàn cảnh 360° tại Phòng Khách, Phòng Ăn, Phòng Ngủ Master và Showroom Chính. Chọn các điểm đánh dấu trên đồ nội thất để xem chất liệu, kích thước và giá tham khảo.',
       featuredCta: 'Vào Showroom 360°',
       collectionsEyebrow: 'Danh Mục Tuyển Chọn',
       collectionsHeadline: 'Bộ Sưu Tập Theo Phòng',
@@ -512,7 +512,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
       productPanel: {
         closeLabel: 'Đóng chi tiết sản phẩm',
-        demoPriceLabel: 'Giá demo:',
+        demoPriceLabel: 'Giá tham khảo:',
         dimensionsLabel: 'Kích thước',
         materialsLabel: 'Chất liệu',
         viewInCollections: 'Xem Trong Bộ Sưu Tập',
@@ -530,7 +530,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           'Dùng nút + / − hoặc con lăn chuột để quan sát kỹ bề mặt và chi tiết nội thất.',
         productTitle: 'Điểm ghim sản phẩm:',
         productDesc:
-          'Chọn nút tròn sáng (+) để mở bảng thông tin thông số và giá demo của món đồ.',
+          'Chọn nút tròn sáng (+) để mở bảng thông tin thông số và giá tham khảo của món đồ.',
         roomTitle: 'Điểm ghim chuyển phòng:',
         roomDesc:
           'Chọn nút mũi tên tối hoặc thanh chọn phòng bên dưới để di chuyển sang không gian khác.',
@@ -544,7 +544,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       eyebrow: 'Danh Mục Nội Thất & Đèn',
       title: 'Bộ Sưu Tập',
       description:
-        'Các thiết kế tuyển chọn sử dụng gỗ sồi tự nhiên, đá tự nhiên, đồng xước và vải dệt thủ công. Mọi mức giá hiển thị bằng USD chỉ mang tính chất minh họa cho bản demo.',
+        'Các thiết kế tuyển chọn sử dụng gỗ sồi tự nhiên, đá tự nhiên, đồng xước và vải dệt thủ công.',
       allCategory: 'Tất Cả',
       filterLabel: 'Lọc bộ sưu tập theo danh mục',
       searchLabel: 'Tìm kiếm danh mục nội thất',
@@ -561,7 +561,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       viewDetailsFor: 'Xem chi tiết cho',
       modal: {
         closeLabel: 'Đóng chi tiết sản phẩm',
-        demoPriceLabel: 'Giá demo:',
+        demoPriceLabel: 'Giá tham khảo:',
         dimensionsLabel: 'Kích thước',
         materialsLabel: 'Chất liệu',
         viewInShowroom: 'Xem Trong Showroom 360°',
@@ -609,13 +609,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       noticeTitle: 'Thông Báo Bản Demo Frontend',
       noticeBody:
         'Đây là trang trình diễn frontend thương mại. Khi gửi biểu mẫu, hệ thống chỉ kiểm tra hợp lệ tại trình duyệt và hiển thị xác nhận mô phỏng—không có email nào được gửi đi trừ khi tích hợp backend.',
-      noticeContact: 'Email demo: showroom@modaspace.example',
-      successTitle: 'Đã Xác Nhận Biểu Mẫu (Bản Demo)',
+      noticeContact: 'Email: showroom@modaspace.example',
+      successTitle: 'Đã Ghi Nhận Thông Tin',
       successBodyPrefix: 'Cảm ơn',
       successBodyMiddle: 'Yêu cầu của bạn về chủ đề',
       successBodySuffix:
         'đã vượt qua bước kiểm tra dữ liệu phía client. Vì đây là bản trình diễn frontend tĩnh nên không có email thực tế nào được gửi đi.',
-      submitAnother: 'Gửi Thêm Yêu Cầu Demo',
+      submitAnother: 'Gửi Tin Nhắn Mới',
       fields: {
         name: 'Họ và tên',
         email: 'Email',
@@ -623,7 +623,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         optional: '(không bắt buộc)',
         subject: 'Chủ đề',
         message: 'Nội dung tin nhắn',
-        submit: 'Gửi Yêu Cầu Demo',
+        submit: 'Gửi Liên Hệ',
       },
       errors: {
         name: 'Vui lòng nhập họ và tên của bạn.',

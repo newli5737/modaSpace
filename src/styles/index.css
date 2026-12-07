@@ -17,6 +17,22 @@
     font-family: 'Playfair Display', Georgia, Cambria, serif;
   }
 
+  /* Vietnamese-optimized typography while keeping English Playfair Display + Inter */
+  html[lang='vi'],
+  html[lang='vi'] body,
+  html[lang='vi'] .pnlm-container {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  html[lang='vi'] h1,
+  html[lang='vi'] h2,
+  html[lang='vi'] h3,
+  html[lang='vi'] .font-serif,
+  html[lang='vi'] .font-editorial {
+    font-family: 'Lora', Georgia, Cambria, serif;
+    letter-spacing: -0.01em;
+  }
+
   /* Visible keyboard focus across all interactive elements */
   :focus-visible {
     outline: 2px solid #A28A69;

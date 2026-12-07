@@ -68,18 +68,6 @@ export function Header() {
           >
             <button
               type="button"
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`min-h-[40px] px-2.5 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors ${
-                lang === 'en'
-                  ? 'bg-dark-section text-canvas'
-                  : 'text-muted hover:bg-surface hover:text-ink'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
               onClick={() => setLang('vi')}
               aria-pressed={lang === 'vi'}
               className={`min-h-[40px] px-2.5 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors ${
@@ -89,6 +77,18 @@ export function Header() {
               }`}
             >
               VI
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`min-h-[40px] px-2.5 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors ${
+                lang === 'en'
+                  ? 'bg-dark-section text-canvas'
+                  : 'text-muted hover:bg-surface hover:text-ink'
+              }`}
+            >
+              EN
             </button>
           </div>
 
