@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, X } from 'lucide-react';
 import { Product } from '../../types/showroom';
-import { formatDemoPrice } from '../../data/products';
+import { formatDemoPrice, getLocalizedProduct } from '../../data/products';
+import { CATEGORY_LABELS } from '../../i18n/translations';
+import { useLanguage } from '../../i18n/useLanguage';
 import { SafeImage } from '../ui/SafeImage';
 
 interface ProductPanelProps {
@@ -11,6 +13,8 @@ interface ProductPanelProps {
 }
 
 export function ProductPanel({ product, onClose }: ProductPanelProps) {
+  const { lang, t } = useLanguage();
+
   useEffect(() => {
     if (!product) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -24,6 +28,9 @@ export function ProductPanel({ product, onClose }: ProductPanelProps) {
 
   if (!product) return null;
 
+  const localized = getLocalizedProduct(product, lang);
+  const categoryLabel = CATEGORY_LABELS[lang][product.category];
+
   return (
     <aside
       role="dialog"
@@ -33,13 +40,13 @@ export function ProductPanel({ product, onClose }: ProductPanelProps) {
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-canvas px-5 py-3.5">
         <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-          {product.category}
+          {categoryLabel}
         </span>
         <button
           type="button"
           onClick={onClose}
           className="inline-flex h-11 w-11 -mr-2 items-center justify-center text-ink transition-colors hover:bg-surface"
-          aria-label="Close product details"
+          aria-label={t.viewer.productPanel.closeLabel}
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -49,29 +56,33 @@ export function ProductPanel({ product, onClose }: ProductPanelProps) {
         <div className="aspect-[16/10] w-full overflow-hidden bg-surface border border-border">
           <SafeImage
             src={product.imageUrl}
-            alt={product.name}
+            alt={localized.name}
             className="h-full w-full object-cover"
-            fallbackLabel={product.name}
+            fallbackLabel={localized.name}
           />
         </div>
 
         <div className="mt-3.5">
           <h3 id="viewer-product-title" className="font-serif text-xl text-ink">
-            {product.name}
+            {localized.name}
           </h3>
           <p className="mt-1 text-sm font-medium text-accent">
-            Demo price: {formatDemoPrice(product.price)}
+            {t.viewer.productPanel.demoPriceLabel} {formatDemoPrice(product.price)}
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-ink/85">{product.description}</p>
+          <p className="mt-2 text-xs leading-relaxed text-ink/85">{localized.description}</p>
 
           <dl className="mt-3.5 space-y-2 border-t border-border pt-3 text-xs">
             <div>
-              <dt className="uppercase tracking-[0.12em] text-muted">Dimensions</dt>
-              <dd className="mt-0.5 text-xs text-ink">{product.dimensions}</dd>
+              <dt className="uppercase tracking-[0.12em] text-muted">
+                {t.viewer.productPanel.dimensionsLabel}
+              </dt>
+              <dd className="mt-0.5 text-xs text-ink">{localized.dimensions}</dd>
             </div>
             <div>
-              <dt className="uppercase tracking-[0.12em] text-muted">Materials</dt>
-              <dd className="mt-0.5 text-xs text-ink">{product.materials}</dd>
+              <dt className="uppercase tracking-[0.12em] text-muted">
+                {t.viewer.productPanel.materialsLabel}
+              </dt>
+              <dd className="mt-0.5 text-xs text-ink">{localized.materials}</dd>
             </div>
           </dl>
 
@@ -80,7 +91,7 @@ export function ProductPanel({ product, onClose }: ProductPanelProps) {
               to={`/collections?category=${encodeURIComponent(product.category)}`}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-dark-section px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-accent"
             >
-              <span>View in Collections</span>
+              <span>{t.viewer.productPanel.viewInCollections}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <button
@@ -88,7 +99,7 @@ export function ProductPanel({ product, onClose }: ProductPanelProps) {
               onClick={onClose}
               className="inline-flex min-h-[44px] w-full items-center justify-center border border-border bg-canvas px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:bg-surface"
             >
-              Return to 360° View
+              {t.viewer.productPanel.returnToView}
             </button>
           </div>
         </div>

@@ -18,6 +18,7 @@ import {
   PannellumSceneConfig,
   PannellumViewer,
 } from '../../types/pannellum';
+import { Language, TRANSLATIONS } from '../../i18n/translations';
 
 export interface PanoramaViewerHandle {
   zoomIn: () => void;
@@ -32,6 +33,7 @@ interface PanoramaViewerProps {
   scenes: PanoramaScene[];
   activeSceneId: SceneId;
   activeProductId: string | null;
+  lang: Language;
   onSelectProduct: (productId: string) => void;
   onSelectScene: (sceneId: SceneId) => void;
   onSceneLoaded: (sceneId: SceneId) => void;
@@ -42,11 +44,16 @@ const MIN_HFOV = 48;
 const MAX_HFOV = 120;
 const ZOOM_STEP = 14;
 
+function getHotspotLabel(hotspot: PanoramaHotspot, lang: Language): string {
+  return lang === 'vi' ? hotspot.labelVi : hotspot.label;
+}
+
 function buildHotspotConfig(
   hotspot: PanoramaHotspot,
   onProductClick: (productId: string) => void,
   onSceneClick: (sceneId: SceneId) => void,
   getActiveProductId: () => string | null,
+  getLang: () => Language,
 ): PannellumHotSpot {
   const isNav = hotspot.type === 'scene';
 
@@ -58,6 +65,8 @@ function buildHotspotConfig(
     cssClass: 'moda-hotspot-anchor',
     createTooltipFunc: (hotSpotDiv: HTMLElement) => {
       hotSpotDiv.innerHTML = '';
+      const currentLang = getLang();
+      const labelText = getHotspotLabel(hotspot, currentLang);
 
       const button = document.createElement('button');
       button.type = 'button';
@@ -66,10 +75,13 @@ function buildHotspotConfig(
       if (hotspot.type === 'product') {
         button.dataset.productId = hotspot.productId;
         button.dataset.active = String(getActiveProductId() === hotspot.productId);
-        button.setAttribute('aria-label', `Inspect product: ${hotspot.label}`);
+        button.setAttribute(
+          'aria-label',
+          `${TRANSLATIONS[currentLang].viewer.inspectProductPrefix} ${labelText}`,
+        );
       } else {
         button.dataset.targetScene = hotspot.targetSceneId;
-        button.setAttribute('aria-label', hotspot.label);
+        button.setAttribute('aria-label', labelText);
       }
 
       const core = document.createElement('span');
@@ -81,7 +93,7 @@ function buildHotspotConfig(
 
       const label = document.createElement('span');
       label.className = 'moda-hotspot-label';
-      label.textContent = hotspot.label;
+      label.textContent = labelText;
 
       button.appendChild(core);
       button.appendChild(label);
@@ -103,6 +115,7 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
       scenes,
       activeSceneId,
       activeProductId,
+      lang,
       onSelectProduct,
       onSelectScene,
       onSceneLoaded,
@@ -121,6 +134,7 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
     const onSceneLoadedRef = useRef(onSceneLoaded);
     const onSceneErrorRef = useRef(onSceneError);
     const activeProductIdRef = useRef(activeProductId);
+    const langRef = useRef<Language>(lang);
     const scenesRef = useRef(scenes);
 
     useEffect(() => {
@@ -147,6 +161,32 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
         btn.dataset.active = String(btn.dataset.productId === activeProductId);
       });
     }, [activeProductId]);
+
+    useEffect(() => {
+      langRef.current = lang;
+      if (!containerRef.current) return;
+      const scene = scenesRef.current.find((s) => s.id === activeSceneId);
+      if (!scene) return;
+      for (const hs of scene.hotspots) {
+        const btn = containerRef.current.querySelector<HTMLButtonElement>(
+          `[data-hotspot-id="${hs.id}"]`,
+        );
+        if (!btn) continue;
+        const labelText = getHotspotLabel(hs, lang);
+        const labelEl = btn.querySelector('.moda-hotspot-label');
+        if (labelEl) {
+          labelEl.textContent = labelText;
+        }
+        if (hs.type === 'product') {
+          btn.setAttribute(
+            'aria-label',
+            `${TRANSLATIONS[lang].viewer.inspectProductPrefix} ${labelText}`,
+          );
+        } else {
+          btn.setAttribute('aria-label', labelText);
+        }
+      }
+    }, [lang, activeSceneId]);
 
     useEffect(() => {
       scenesRef.current = scenes;
@@ -200,6 +240,7 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
                 (productId) => onSelectProductRef.current(productId),
                 (targetId) => onSelectSceneRef.current(targetId),
                 () => activeProductIdRef.current,
+                () => langRef.current,
               ),
             ),
           };
@@ -252,7 +293,6 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
       [destroyViewer],
     );
 
-    // Initialize Pannellum viewer on mount and clean up on unmount
     useEffect(() => {
       disposedRef.current = false;
       initViewer(loadedSceneRef.current);
@@ -263,7 +303,6 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
       };
     }, [initViewer, destroyViewer]);
 
-    // Switch scene cleanly when activeSceneId prop changes
     useEffect(() => {
       const viewer = viewerRef.current;
       if (!viewer) return;
@@ -282,7 +321,6 @@ export const PanoramaViewer = forwardRef<PanoramaViewerHandle, PanoramaViewerPro
             viewer.loadScene(activeSceneId);
           }
         } else {
-          // Pannellum ignores loadScene while loading or after an error; re-initialize cleanly
           initViewer(activeSceneId);
         }
       }

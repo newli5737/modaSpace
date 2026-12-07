@@ -46,7 +46,8 @@ All four 360° panoramas are genuine equirectangular interior photographs source
 | Collections catalog | All images load; filters & search work | 12 product images loaded (0 broken), `Lighting` filter → 2 items, search `"Oslo"` → 1 item | **PASS** | `06-collections-desktop.png` |
 | Mobile interaction | Touch controls, mobile nav, panel fit, 0 overflow | At `360×800`: mobile menu opened/closed, touch drag moved hotspot `118.2px`, product panel `360×387px` fit inside viewport; 0 overflow across all 25 viewport/route checks | **PASS** | `08-virtual-experience-mobile.png` |
 | Contact validation | Empty/invalid rejected, valid submit honest | Empty submit raised 4 field alerts, invalid email rejected, valid submit stated no email was transmitted | **PASS** | `07-contact-desktop.png` |
-| Production build | Build, TS check, and lint succeed | `tsc --noEmit`, `npm run lint`, and `npm run build` exited 0 (`0` console errors, `0` page exceptions in final run) | **PASS** | Build & CDP run logs |
+| Bilingual EN / VI mode | Instant EN ↔ VI switching, persistence, 360° hotspot sync, 0 overflow | `EN` default → `VI` persisted across reload; live hotspot labels updated without WebGL reload; Collections VI filter/search & Contact VI validation worked; 0 overflows across all 25 viewport/route checks in `VI` | **PASS** | `09-home-vi-desktop.png`, `10-virtual-experience-vi-desktop.png` |
+| Production build | Build, TS check, and lint succeed | `tsc --noEmit`, `npm run lint` (0 warnings), and `npm run build` exited 0 (`0` console errors, `0` page exceptions) | **PASS** | Build & CDP run logs |
 
 ---
 
@@ -72,13 +73,15 @@ Captured from the running production build (`http://127.0.0.1:4173`):
 6. `qa-screenshots/06-collections-desktop.png` — Collections page (`1440×900`)
 7. `qa-screenshots/07-contact-desktop.png` — Contact page (`1440×900`)
 8. `qa-screenshots/08-virtual-experience-mobile.png` — Virtual Experience mobile (`360×800`)
+9. `qa-screenshots/09-home-vi-desktop.png` — Homepage Vietnamese mode (`1440×900`)
+10. `qa-screenshots/10-virtual-experience-vi-desktop.png` — Virtual Experience Vietnamese mode with localized hotspot & drawer (`1440×900`)
 
 ---
 
 ## 9.6 Final Status
 
 - **Overall status:** **READY FOR DEMO**
-- **Number of PASS tests:** 14
+- **Number of PASS tests:** 15
 - **Number of FAIL tests:** 0
 - **Number of BLOCKED tests:** 0
 - **Number of NOT TESTED tests:** 0

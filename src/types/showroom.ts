@@ -5,6 +5,14 @@ export type ProductCategory =
   | 'Lighting'
   | 'Accessories';
 
+export interface ProductTranslation {
+  name: string;
+  shortDescription: string;
+  description: string;
+  dimensions: string;
+  materials: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -16,6 +24,7 @@ export interface Product {
   materials: string;
   imageUrl: string;
   sceneId?: SceneId;
+  vi: ProductTranslation;
 }
 
 export type SceneId = 'living-room' | 'dining-room' | 'bedroom' | 'showroom';
@@ -27,6 +36,7 @@ export interface ProductHotspot {
   pitch: number;
   yaw: number;
   label: string;
+  labelVi: string;
 }
 
 export interface SceneNavHotspot {
@@ -36,6 +46,7 @@ export interface SceneNavHotspot {
   pitch: number;
   yaw: number;
   label: string;
+  labelVi: string;
 }
 
 export type PanoramaHotspot = ProductHotspot | SceneNavHotspot;
@@ -44,6 +55,13 @@ export interface SceneView {
   pitch: number;
   yaw: number;
   hfov: number;
+}
+
+export interface PanoramaSceneTranslation {
+  name: string;
+  subtitle: string;
+  description: string;
+  sourceCredit: string;
 }
 
 export interface PanoramaScene {
@@ -56,4 +74,5 @@ export interface PanoramaScene {
   initialView: SceneView;
   sourceCredit: string;
   hotspots: PanoramaHotspot[];
+  vi: PanoramaSceneTranslation;
 }

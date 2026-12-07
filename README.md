@@ -1,8 +1,12 @@
 # MODA SPACE — 360° Virtual Furniture Showroom
 
-**MODA SPACE** is a contemporary furniture and interior design showroom web application featuring a genuine WebGL-based 360° equirectangular virtual tour, spatially anchored product and room-navigation hotspots, a filterable furniture catalog, and an editorial multi-page layout.
+**MODA SPACE** is a bilingual (English / Vietnamese) contemporary furniture and interior design showroom web application featuring a genuine WebGL-based 360° equirectangular virtual tour, spatially anchored product and room-navigation hotspots, a filterable furniture catalog, and an editorial multi-page layout.
 
 > **Disclaimer:** MODA SPACE is a fictional commercial demonstration brand. All product prices (USD) and showroom contact details (`showroom@modaspace.example`) are fictional demo values.
+
+## Features
+
+- **Bilingual EN / VI Switcher:** Defaults to English (`en`) with an `EN | VI` toggle in the header persisted in `localStorage` (`moda_space_lang`). Translates navigation, editorial pages, catalog items, validation messages, and 360° panorama hotspot labels live without reloading WebGL.
 
 ## Tech Stack
 

@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, X } from 'lucide-react';
 import { Product } from '../../types/showroom';
-import { formatDemoPrice } from '../../data/products';
+import { formatDemoPrice, getLocalizedProduct } from '../../data/products';
+import { CATEGORY_LABELS } from '../../i18n/translations';
+import { useLanguage } from '../../i18n/useLanguage';
 import { SafeImage } from '../ui/SafeImage';
 
 interface ProductDetailModalProps {
@@ -11,6 +13,8 @@ interface ProductDetailModalProps {
 }
 
 export function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
+  const { lang, t } = useLanguage();
+
   useEffect(() => {
     if (!product) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -23,6 +27,10 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   }, [product, onClose]);
 
   if (!product) return null;
+
+  const localized = getLocalizedProduct(product, lang);
+  const categoryLabel = CATEGORY_LABELS[lang][product.category];
+  const m = t.collections.modal;
 
   return (
     <div
@@ -38,13 +46,13 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-canvas px-6 py-4">
           <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-            {product.category}
+            {categoryLabel}
           </span>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex h-11 w-11 -mr-2 items-center justify-center text-ink transition-colors hover:bg-surface"
-            aria-label="Close product details"
+            aria-label={m.closeLabel}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -54,30 +62,34 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           <div className="aspect-[4/3] overflow-hidden border border-border bg-surface">
             <SafeImage
               src={product.imageUrl}
-              alt={product.name}
+              alt={localized.name}
               className="h-full w-full object-cover"
-              fallbackLabel={product.name}
+              fallbackLabel={localized.name}
             />
           </div>
 
           <div className="flex flex-col justify-between">
             <div>
               <h2 id="modal-product-title" className="font-serif text-3xl text-ink">
-                {product.name}
+                {localized.name}
               </h2>
               <p className="mt-2 text-base font-medium text-accent">
-                Demo price: {formatDemoPrice(product.price)}
+                {m.demoPriceLabel} {formatDemoPrice(product.price)}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink/85">{product.description}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink/85">{localized.description}</p>
 
               <dl className="mt-6 space-y-3 border-t border-border pt-4 text-sm">
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-muted">Dimensions</dt>
-                  <dd className="mt-0.5 text-ink">{product.dimensions}</dd>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-muted">
+                    {m.dimensionsLabel}
+                  </dt>
+                  <dd className="mt-0.5 text-ink">{localized.dimensions}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-muted">Materials</dt>
-                  <dd className="mt-0.5 text-ink">{product.materials}</dd>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-muted">
+                    {m.materialsLabel}
+                  </dt>
+                  <dd className="mt-0.5 text-ink">{localized.materials}</dd>
                 </div>
               </dl>
             </div>
@@ -89,7 +101,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 bg-dark-section px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-accent"
                 >
                   <Compass className="h-4 w-4" aria-hidden="true" />
-                  <span>View in 360° Showroom</span>
+                  <span>{m.viewInShowroom}</span>
                 </Link>
               )}
               <button
@@ -97,7 +109,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 onClick={onClose}
                 className="inline-flex min-h-[44px] items-center justify-center border border-border px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:bg-surface"
               >
-                Close
+                {m.closeButton}
               </button>
             </div>
           </div>

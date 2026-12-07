@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, ChevronRight, RefreshCw } from 'lucide-react';
-import { DEFAULT_SCENE_ID, getSceneById, isValidSceneId, SCENES } from '../data/scenes';
+import {
+  DEFAULT_SCENE_ID,
+  getLocalizedScene,
+  getSceneById,
+  isValidSceneId,
+  SCENES,
+} from '../data/scenes';
 import { getProductById } from '../data/products';
 import { SceneId } from '../types/showroom';
+import { useLanguage } from '../i18n/useLanguage';
 import { PanoramaViewer, PanoramaViewerHandle } from '../components/virtual-tour/PanoramaViewer';
 import { ViewerControls } from '../components/virtual-tour/ViewerControls';
 import { SceneSelector } from '../components/virtual-tour/SceneSelector';
@@ -11,6 +18,7 @@ import { ProductPanel } from '../components/virtual-tour/ProductPanel';
 import { ViewerHelp } from '../components/virtual-tour/ViewerHelp';
 
 export function VirtualExperience() {
+  const { lang, t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedScene = searchParams.get('scene');
   const initialScene: SceneId = isValidSceneId(requestedScene) ? requestedScene : DEFAULT_SCENE_ID;
@@ -25,7 +33,8 @@ export function VirtualExperience() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<PanoramaViewerHandle | null>(null);
 
-  const activeScene = getSceneById(activeSceneId);
+  const rawScene = getSceneById(activeSceneId);
+  const activeScene = getLocalizedScene(rawScene, lang);
   const selectedProduct = selectedProductId ? getProductById(selectedProductId) ?? null : null;
 
   useEffect(() => {
@@ -96,38 +105,34 @@ export function VirtualExperience() {
 
   return (
     <div className="bg-canvas pb-10">
-      {/* Compact top intro & breadcrumb */}
       <div className="border-b border-border bg-canvas">
         <div className="mx-auto max-w-[1360px] px-5 py-5 sm:px-8 lg:px-12">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted">
-            <Link to="/" className="hover:text-ink transition-colors">
-              Home
+            <Link to="/" className="transition-colors hover:text-ink">
+              {t.viewer.breadcrumbHome}
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="text-ink font-medium" aria-current="page">
-              Virtual Experience
+            <span className="font-medium text-ink" aria-current="page">
+              {t.viewer.breadcrumbCurrent}
             </span>
           </nav>
 
           <div className="mt-2 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
               <h1 className="font-serif text-3xl text-ink sm:text-4xl">
-                360° Virtual Showroom
+                {t.viewer.pageTitle}
               </h1>
-              <p className="mt-1 text-sm text-muted">
-                Drag to look around, zoom in on materials, and select markers to inspect pieces or
-                move between rooms.
-              </p>
+              <p className="mt-1 text-sm text-muted">{t.viewer.pageInstruction}</p>
             </div>
 
             <div className="text-xs uppercase tracking-[0.14em] text-muted">
-              Current room: <span className="font-medium text-ink">{activeScene.name}</span>
+              {t.viewer.currentRoomLabel}{' '}
+              <span className="font-medium text-ink">{activeScene.name}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main interactive stage */}
       <div className="mx-auto max-w-[1360px] px-0 sm:px-8 sm:pt-6 lg:px-12">
         <div
           ref={stageRef}
@@ -139,13 +144,13 @@ export function VirtualExperience() {
               scenes={SCENES}
               activeSceneId={activeSceneId}
               activeProductId={selectedProductId}
+              lang={lang}
               onSelectProduct={handleSelectProduct}
               onSelectScene={handleSelectScene}
               onSceneLoaded={handleSceneLoaded}
               onSceneError={handleSceneError}
             />
 
-            {/* Room badge top-left */}
             <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-[calc(100%-5rem)] border border-canvas/20 bg-dark-section/85 px-3.5 py-2 text-canvas">
               <p className="text-[11px] uppercase tracking-[0.16em] text-accent">
                 {activeScene.subtitle}
@@ -153,7 +158,6 @@ export function VirtualExperience() {
               <p className="font-serif text-lg leading-snug">{activeScene.name}</p>
             </div>
 
-            {/* Viewer controls */}
             <div className="absolute bottom-4 left-4 z-20 sm:bottom-auto sm:left-auto sm:right-4 sm:top-4">
               <ViewerControls
                 isFullscreen={isFullscreen}
@@ -167,7 +171,6 @@ export function VirtualExperience() {
               />
             </div>
 
-            {/* Loading overlay */}
             {isLoading && !errorMessage && (
               <div
                 role="status"
@@ -176,12 +179,11 @@ export function VirtualExperience() {
               >
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-canvas/30 border-t-accent" />
                 <p className="mt-4 text-xs uppercase tracking-[0.16em] text-canvas/90">
-                  Loading {activeScene.name}…
+                  {t.viewer.loadingRoom} {activeScene.name}…
                 </p>
               </div>
             )}
 
-            {/* Error recovery overlay */}
             {errorMessage && (
               <div
                 role="alert"
@@ -190,7 +192,7 @@ export function VirtualExperience() {
                 <div className="max-w-md border border-canvas/20 bg-dark-section p-6 text-center">
                   <AlertTriangle className="mx-auto h-7 w-7 text-accent" aria-hidden="true" />
                   <h2 className="mt-3 font-serif text-2xl text-canvas">
-                    Unable to Load Room Panorama
+                    {t.viewer.errorTitle}
                   </h2>
                   <p className="mt-2 text-sm text-canvas/80">{errorMessage}</p>
                   <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -200,7 +202,7 @@ export function VirtualExperience() {
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 bg-accent px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-dark-section transition-colors hover:bg-canvas"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                      <span>Retry Scene</span>
+                      <span>{t.viewer.retryScene}</span>
                     </button>
                     {activeSceneId !== DEFAULT_SCENE_ID && (
                       <button
@@ -208,7 +210,7 @@ export function VirtualExperience() {
                         onClick={() => handleSelectScene(DEFAULT_SCENE_ID)}
                         className="inline-flex min-h-[44px] items-center justify-center border border-canvas/30 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-canvas/10"
                       >
-                        Return to Living Room
+                        {t.viewer.returnLivingRoom}
                       </button>
                     )}
                   </div>
@@ -216,13 +218,11 @@ export function VirtualExperience() {
               </div>
             )}
 
-            {/* Product information panel */}
             <ProductPanel
               product={selectedProduct}
               onClose={() => setSelectedProductId(null)}
             />
 
-            {/* Help modal */}
             <ViewerHelp isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
           </div>
 
@@ -234,10 +234,11 @@ export function VirtualExperience() {
           />
         </div>
 
-        {/* Scene summary & asset attribution line */}
         <div className="mt-4 flex flex-col justify-between gap-2 px-5 text-xs text-muted sm:flex-row sm:items-center sm:px-0">
           <p>{activeScene.description}</p>
-          <p className="shrink-0">Panorama source: {activeScene.sourceCredit}</p>
+          <p className="shrink-0">
+            {t.viewer.sourcePrefix} {activeScene.sourceCredit}
+          </p>
         </div>
       </div>
     </div>

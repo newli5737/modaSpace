@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Maximize2, MousePointerClick, Move, Plus, RotateCcw, X, ZoomIn } from 'lucide-react';
+import { useLanguage } from '../../i18n/useLanguage';
 
 interface ViewerHelpProps {
   isOpen: boolean;
@@ -7,6 +8,9 @@ interface ViewerHelpProps {
 }
 
 export function ViewerHelp({ isOpen, onClose }: ViewerHelpProps) {
+  const { t } = useLanguage();
+  const h = t.viewer.help;
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -31,17 +35,17 @@ export function ViewerHelp({ isOpen, onClose }: ViewerHelpProps) {
         <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              Interaction Guide
+              {h.eyebrow}
             </p>
             <h3 id="viewer-help-title" className="mt-1 font-serif text-2xl text-ink">
-              Navigating the Showroom
+              {h.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex h-11 w-11 -mr-2 -mt-2 items-center justify-center text-ink transition-colors hover:bg-surface"
-            aria-label="Close interaction guide"
+            aria-label={h.closeLabel}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -51,31 +55,32 @@ export function ViewerHelp({ isOpen, onClose }: ViewerHelpProps) {
           <li className="flex items-start gap-3">
             <Move className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <strong>Look around:</strong> Click and drag (or swipe on touch devices) to pan 360° horizontally and vertically.
+              <strong>{h.lookTitle}</strong> {h.lookDesc}
             </span>
           </li>
           <li className="flex items-start gap-3">
             <ZoomIn className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <strong>Zoom:</strong> Use the + and − controls or scroll your mouse wheel to inspect furniture details.
+              <strong>{h.zoomTitle}</strong> {h.zoomDesc}
             </span>
           </li>
           <li className="flex items-start gap-3">
             <Plus className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <strong>Product markers:</strong> Select any light circular pin (+) to open piece specifications and demo pricing.
+              <strong>{h.productTitle}</strong> {h.productDesc}
             </span>
           </li>
           <li className="flex items-start gap-3">
             <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <strong>Room markers:</strong> Select dark arrow pins or use the room strip below to move between spaces.
+              <strong>{h.roomTitle}</strong> {h.roomDesc}
             </span>
           </li>
           <li className="flex items-start gap-3">
             <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <strong>Reset &amp; Fullscreen:</strong> Reset restores the room&apos;s starting view; <Maximize2 className="inline h-3.5 w-3.5" aria-hidden="true" /> enters fullscreen (press Esc to exit).
+              <strong>{h.resetTitle}</strong> {h.resetDescBefore}{' '}
+              <Maximize2 className="inline h-3.5 w-3.5" aria-hidden="true" /> {h.resetDescAfter}
             </span>
           </li>
         </ul>
@@ -87,7 +92,7 @@ export function ViewerHelp({ isOpen, onClose }: ViewerHelpProps) {
             className="inline-flex min-h-[44px] items-center gap-2 bg-dark-section px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-accent"
           >
             <MousePointerClick className="h-4 w-4" aria-hidden="true" />
-            <span>Continue Exploring</span>
+            <span>{h.continueExploring}</span>
           </button>
         </div>
       </div>

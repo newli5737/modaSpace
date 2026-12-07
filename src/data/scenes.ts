@@ -1,4 +1,5 @@
 import { PanoramaScene, SceneId } from '../types/showroom';
+import { Language } from '../i18n/translations';
 
 export const DEFAULT_SCENE_ID: SceneId = 'living-room';
 
@@ -17,6 +18,13 @@ export const SCENES: PanoramaScene[] = [
       hfov: 100,
     },
     sourceCredit: 'Poly Haven — Wooden Lounge (Greg Zaal, CC0)',
+    vi: {
+      name: 'Phòng Khách',
+      subtitle: 'Không Gian Tiếp Khách Đương Đại',
+      description:
+        'Kiến trúc gỗ ấm áp xoay quanh bộ sofa mô-đun sâu rộng, mặt bàn tự nhiên và ánh sáng dịu.',
+      sourceCredit: 'Poly Haven — Wooden Lounge (Greg Zaal, CC0)',
+    },
     hotspots: [
       {
         id: 'hs-living-sofa',
@@ -25,6 +33,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -16,
         yaw: -15,
         label: 'Oslo Modular Sofa',
+        labelVi: 'Sofa Mô-đun Oslo',
       },
       {
         id: 'hs-living-coffee-table',
@@ -33,6 +42,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -14,
         yaw: 16,
         label: 'Forma Coffee Table',
+        labelVi: 'Bàn Trà Forma',
       },
       {
         id: 'hs-living-floor-lamp',
@@ -41,6 +51,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 8,
         yaw: 86,
         label: 'Arc Floor Lamp',
+        labelVi: 'Đèn Sàn Arc',
       },
       {
         id: 'hs-living-to-dining',
@@ -49,6 +60,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 0,
         yaw: -4,
         label: 'Enter Dining Room',
+        labelVi: 'Vào Phòng Ăn',
       },
       {
         id: 'hs-living-to-showroom',
@@ -57,6 +69,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 2,
         yaw: 138,
         label: 'Enter Main Showroom',
+        labelVi: 'Vào Showroom Chính',
       },
     ],
   },
@@ -74,6 +87,13 @@ export const SCENES: PanoramaScene[] = [
       hfov: 100,
     },
     sourceCredit: 'Poly Haven — Cayley Interior (Greg Zaal, CC0)',
+    vi: {
+      name: 'Phòng Ăn',
+      subtitle: 'Không Gian Bàn Ăn Hiện Đại',
+      description:
+        'Phòng ăn tràn ngập ánh sáng mở ra sân hiên, trưng bày bàn ghế gỗ nguyên khối và đồ gốm thủ công.',
+      sourceCredit: 'Poly Haven — Cayley Interior (Greg Zaal, CC0)',
+    },
     hotspots: [
       {
         id: 'hs-dining-table',
@@ -82,6 +102,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -16,
         yaw: -128,
         label: 'Kanso Oak Dining Table',
+        labelVi: 'Bàn Ăn Gỗ Sồi Kanso',
       },
       {
         id: 'hs-dining-chair',
@@ -90,6 +111,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -22,
         yaw: -102,
         label: 'Sora Dining Chair',
+        labelVi: 'Ghế Ăn Sora',
       },
       {
         id: 'hs-dining-vessel',
@@ -98,6 +120,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -10,
         yaw: -116,
         label: 'Solis Ceramic Vessel',
+        labelVi: 'Bình Gốm Solis',
       },
       {
         id: 'hs-dining-to-bedroom',
@@ -106,6 +129,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 0,
         yaw: -148,
         label: 'Enter Master Bedroom',
+        labelVi: 'Vào Phòng Ngủ Master',
       },
       {
         id: 'hs-dining-to-living',
@@ -114,6 +138,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 0,
         yaw: 175,
         label: 'Return to Living Room',
+        labelVi: 'Quay Lại Phòng Khách',
       },
     ],
   },
@@ -131,6 +156,13 @@ export const SCENES: PanoramaScene[] = [
       hfov: 100,
     },
     sourceCredit: 'Poly Haven — Hotel Room (Greg Zaal, CC0)',
+    vi: {
+      name: 'Phòng Ngủ Master',
+      subtitle: 'Phòng Ngủ Tối Giản',
+      description:
+        'Không gian nghỉ ngơi tĩnh lặng với rèm voan mỏng, chất liệu dệt ấm áp, ghế thư giãn và đèn thả.',
+      sourceCredit: 'Poly Haven — Hotel Room (Greg Zaal, CC0)',
+    },
     hotspots: [
       {
         id: 'hs-bedroom-bed',
@@ -139,6 +171,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -16,
         yaw: 112,
         label: 'Atelier Platform Bed',
+        labelVi: 'Giường Bệt Atelier',
       },
       {
         id: 'hs-bedroom-chair',
@@ -147,6 +180,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -26,
         yaw: -12,
         label: 'Vero Lounge Chair',
+        labelVi: 'Ghế Bành Vero',
       },
       {
         id: 'hs-bedroom-pendant',
@@ -155,6 +189,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 18,
         yaw: -15,
         label: 'Luma Pendant Light',
+        labelVi: 'Đèn Thả Luma',
       },
       {
         id: 'hs-bedroom-throw',
@@ -163,6 +198,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -34,
         yaw: 96,
         label: 'Tactile Wool Throw',
+        labelVi: 'Chăn Dệt Len Tactile',
       },
       {
         id: 'hs-bedroom-to-showroom',
@@ -171,6 +207,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 0,
         yaw: -136,
         label: 'Enter Main Showroom',
+        labelVi: 'Vào Showroom Chính',
       },
       {
         id: 'hs-bedroom-to-dining',
@@ -179,6 +216,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -2,
         yaw: 172,
         label: 'Enter Dining Room',
+        labelVi: 'Vào Phòng Ăn',
       },
     ],
   },
@@ -196,6 +234,13 @@ export const SCENES: PanoramaScene[] = [
       hfov: 100,
     },
     sourceCredit: 'Poly Haven — Lythwood Lounge (Greg Zaal, CC0)',
+    vi: {
+      name: 'Showroom Chính',
+      subtitle: 'Sảnh Trưng Bày Nội Thất Chính',
+      description:
+        'Không gian trưng bày đa phân khu rộng rãi với các cụm sofa tuyển chọn, vải bọc tự nhiên và bàn phụ tinh giản.',
+      sourceCredit: 'Poly Haven — Lythwood Lounge (Greg Zaal, CC0)',
+    },
     hotspots: [
       {
         id: 'hs-showroom-armchair',
@@ -204,6 +249,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -10,
         yaw: 116,
         label: 'Nordic Linen Armchair',
+        labelVi: 'Ghế Thư Giãn Vải Lanh Nordic',
       },
       {
         id: 'hs-showroom-side-table',
@@ -212,6 +258,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -20,
         yaw: 108,
         label: 'Travertine Side Table',
+        labelVi: 'Bàn Phụ Tròn Travertine',
       },
       {
         id: 'hs-showroom-sofa',
@@ -220,6 +267,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: -24,
         yaw: 96,
         label: 'Oslo Modular Sofa',
+        labelVi: 'Sofa Mô-đun Oslo',
       },
       {
         id: 'hs-showroom-to-living',
@@ -228,6 +276,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 0,
         yaw: -36,
         label: 'Enter Living Room',
+        labelVi: 'Vào Phòng Khách',
       },
       {
         id: 'hs-showroom-to-bedroom',
@@ -236,6 +285,7 @@ export const SCENES: PanoramaScene[] = [
         pitch: 2,
         yaw: -115,
         label: 'Enter Master Bedroom',
+        labelVi: 'Vào Phòng Ngủ Master',
       },
     ],
   },
@@ -247,4 +297,17 @@ export function isValidSceneId(id: string | null | undefined): id is SceneId {
 
 export function getSceneById(id: SceneId): PanoramaScene {
   return SCENES.find((scene) => scene.id === id) ?? SCENES[0];
+}
+
+export function getLocalizedScene(scene: PanoramaScene, lang: Language) {
+  if (lang === 'vi') {
+    return {
+      ...scene,
+      name: scene.vi.name,
+      subtitle: scene.vi.subtitle,
+      description: scene.vi.description,
+      sourceCredit: scene.vi.sourceCredit,
+    };
+  }
+  return scene;
 }

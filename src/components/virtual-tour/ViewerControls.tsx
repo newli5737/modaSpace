@@ -1,4 +1,5 @@
 import { HelpCircle, Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { useLanguage } from '../../i18n/useLanguage';
 
 interface ViewerControlsProps {
   isFullscreen: boolean;
@@ -21,13 +22,16 @@ export function ViewerControls({
   onToggleFullscreen,
   onToggleHelp,
 }: ViewerControlsProps) {
+  const { t } = useLanguage();
+  const c = t.viewer.controls;
+
   const buttonClass =
     'inline-flex h-11 w-11 items-center justify-center bg-canvas/95 text-ink border border-border transition-colors hover:bg-surface disabled:opacity-50 disabled:pointer-events-none';
 
   return (
     <div
       role="toolbar"
-      aria-label="Panorama viewer controls"
+      aria-label={c.toolbarLabel}
       className="flex flex-row items-center gap-1.5 sm:flex-col"
     >
       <button
@@ -35,8 +39,8 @@ export function ViewerControls({
         onClick={onZoomIn}
         disabled={disabled}
         className={buttonClass}
-        aria-label="Zoom in"
-        title="Zoom in"
+        aria-label={c.zoomIn}
+        title={c.zoomIn}
       >
         <ZoomIn className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -46,8 +50,8 @@ export function ViewerControls({
         onClick={onZoomOut}
         disabled={disabled}
         className={buttonClass}
-        aria-label="Zoom out"
-        title="Zoom out"
+        aria-label={c.zoomOut}
+        title={c.zoomOut}
       >
         <ZoomOut className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -57,8 +61,8 @@ export function ViewerControls({
         onClick={onResetView}
         disabled={disabled}
         className={buttonClass}
-        aria-label="Reset camera view"
-        title="Reset camera view"
+        aria-label={c.resetView}
+        title={c.resetView}
       >
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -67,9 +71,9 @@ export function ViewerControls({
         type="button"
         onClick={onToggleFullscreen}
         className={buttonClass}
-        aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        aria-label={isFullscreen ? c.exitFullscreen : c.enterFullscreen}
         aria-pressed={isFullscreen}
-        title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        title={isFullscreen ? c.exitFullscreen : c.enterFullscreen}
       >
         {isFullscreen ? (
           <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -82,9 +86,9 @@ export function ViewerControls({
         type="button"
         onClick={onToggleHelp}
         className={`${buttonClass} ${isHelpOpen ? 'bg-dark-section text-canvas border-dark-section hover:bg-dark-section' : ''}`}
-        aria-label="Toggle interaction guide"
+        aria-label={c.toggleHelp}
         aria-expanded={isHelpOpen}
-        title="Interaction guide"
+        title={c.toggleHelp}
       >
         <HelpCircle className="h-4 w-4" aria-hidden="true" />
       </button>
