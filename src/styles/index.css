@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F6F5F1;
+    color: #252622;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+  }
+
+  /* Visible keyboard focus across all interactive elements */
+  :focus-visible {
+    outline: 2px solid #A28A69;
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  background: #292B27;
+  color: #F6F5F1;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Pannellum container and editorial hotspot markers */
+.pnlm-container {
+  background-color: #292B27 !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.pnlm-load-box,
+.pnlm-panorama-info {
+  display: none !important;
+}
+
+.moda-hotspot-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.moda-hotspot-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: #F6F5F1;
+  color: #252622;
+  border: 1.5px solid #252622;
+  box-shadow: 0 4px 14px rgba(37, 38, 34, 0.24);
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.moda-hotspot-btn:hover .moda-hotspot-core,
+.moda-hotspot-btn:focus-visible .moda-hotspot-core,
+.moda-hotspot-btn[data-active='true'] .moda-hotspot-core {
+  transform: scale(1.1);
+  background-color: #A28A69;
+  color: #F6F5F1;
+  border-color: #F6F5F1;
+}
+
+.moda-hotspot-nav .moda-hotspot-core {
+  background-color: #292B27;
+  color: #F6F5F1;
+  border-color: #F6F5F1;
+}
+
+.moda-hotspot-nav:hover .moda-hotspot-core,
+.moda-hotspot-nav:focus-visible .moda-hotspot-core {
+  background-color: #A28A69;
+  color: #252622;
+  border-color: #252622;
+}
+
+.moda-hotspot-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background-color: #292B27;
+  color: #F6F5F1;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+  padding: 5px 10px;
+  border: 1px solid rgba(246, 245, 241, 0.18);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.moda-hotspot-btn:hover .moda-hotspot-label,
+.moda-hotspot-btn:focus-visible .moda-hotspot-label,
+.moda-hotspot-btn[data-active='true'] .moda-hotspot-label {
+  opacity: 1;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

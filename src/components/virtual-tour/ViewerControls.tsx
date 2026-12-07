@@ -1,0 +1,93 @@
+import { HelpCircle, Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+
+interface ViewerControlsProps {
+  isFullscreen: boolean;
+  isHelpOpen: boolean;
+  disabled?: boolean;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onResetView: () => void;
+  onToggleFullscreen: () => void;
+  onToggleHelp: () => void;
+}
+
+export function ViewerControls({
+  isFullscreen,
+  isHelpOpen,
+  disabled = false,
+  onZoomIn,
+  onZoomOut,
+  onResetView,
+  onToggleFullscreen,
+  onToggleHelp,
+}: ViewerControlsProps) {
+  const buttonClass =
+    'inline-flex h-11 w-11 items-center justify-center bg-canvas/95 text-ink border border-border transition-colors hover:bg-surface disabled:opacity-50 disabled:pointer-events-none';
+
+  return (
+    <div
+      role="toolbar"
+      aria-label="Panorama viewer controls"
+      className="flex flex-row items-center gap-1.5 sm:flex-col"
+    >
+      <button
+        type="button"
+        onClick={onZoomIn}
+        disabled={disabled}
+        className={buttonClass}
+        aria-label="Zoom in"
+        title="Zoom in"
+      >
+        <ZoomIn className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onZoomOut}
+        disabled={disabled}
+        className={buttonClass}
+        aria-label="Zoom out"
+        title="Zoom out"
+      >
+        <ZoomOut className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onResetView}
+        disabled={disabled}
+        className={buttonClass}
+        aria-label="Reset camera view"
+        title="Reset camera view"
+      >
+        <RotateCcw className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onToggleFullscreen}
+        className={buttonClass}
+        aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        aria-pressed={isFullscreen}
+        title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      >
+        {isFullscreen ? (
+          <Minimize2 className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <Maximize2 className="h-4 w-4" aria-hidden="true" />
+        )}
+      </button>
+
+      <button
+        type="button"
+        onClick={onToggleHelp}
+        className={`${buttonClass} ${isHelpOpen ? 'bg-dark-section text-canvas border-dark-section hover:bg-dark-section' : ''}`}
+        aria-label="Toggle interaction guide"
+        aria-expanded={isHelpOpen}
+        title="Interaction guide"
+      >
+        <HelpCircle className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
